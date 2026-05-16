@@ -1,0 +1,139 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+}
+
+.workflow-gradient {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.step-item {
+  @apply relative p-4 mb-4 rounded-lg border-2 transition-all duration-300;
+}
+
+.step-item.completed {
+  @apply bg-green-50 border-green-300;
+}
+
+.step-item.in-progress {
+  @apply bg-blue-50 border-blue-300 shadow-lg;
+}
+
+.step-item.pending {
+  @apply bg-gray-50 border-gray-300;
+}
+
+.step-item.failed {
+  @apply bg-red-50 border-red-300;
+}
+
+.workflow-connector {
+  @apply h-8 w-0.5 mx-auto my-0 bg-gray-300;
+}
+
+.workflow-connector.completed {
+  @apply bg-green-500;
+}
+
+.workflow-connector.in-progress {
+  @apply bg-blue-500;
+}
+
+.badge-status {
+  @apply px-3 py-1 rounded-full text-sm font-semibold;
+}
+
+.badge-completed {
+  @apply bg-green-100 text-green-800;
+}
+
+.badge-in-progress {
+  @apply bg-blue-100 text-blue-800 animate-pulse;
+}
+
+.badge-pending {
+  @apply bg-gray-100 text-gray-800;
+}
+
+.badge-failed {
+  @apply bg-red-100 text-red-800;
+}
+
+.card-hover {
+  @apply transition-all duration-300 hover:shadow-xl hover:scale-105;
+}
+
+.pulse-animation {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: .5;
+  }
+}
+
+.timeline {
+  position: relative;
+  padding: 20px 0;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 30px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #e5e7eb;
+}
+
+.timeline-item {
+  padding: 20px 0 20px 100px;
+  position: relative;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: 15px;
+  top: 25px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid #3b82f6;
+}
+
+.timeline-item.completed::before {
+  background: #10b981;
+  border-color: #10b981;
+}
+
+.section-header {
+  @apply text-2xl font-bold text-gray-800 mb-6 flex items-center;
+}
+
+.section-header::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 30px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  margin-right: 12px;
+  border-radius: 2px;
+}
